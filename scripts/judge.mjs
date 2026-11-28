@@ -17,7 +17,7 @@ const checks = [
   }],
   ['NEAR testnet signer call is final', async () => {
     const args = { tx_hash: NEAR_TX, sender_account_id: NEAR_ACCOUNT, wait_until: 'EXECUTED' };
-    const r = (await rpc('https://rpc.testnet.near.org', 'tx', args).catch(() => null)) ?? await rpc('https://near-testnet.drpc.org', 'tx', args);
+    const r = (await rpc('https://archival-rpc.testnet.near.org', 'tx', args).catch(() => null)) ?? await rpc('https://archival-rpc.testnet.fastnear.com', 'tx', args);
     if (!r || r.transaction.receiver_id !== 'v1.signer-prod.testnet' || !/FINAL|EXECUTED/.test(r.final_execution_status)) throw new Error('not final');
   }],
 ];
